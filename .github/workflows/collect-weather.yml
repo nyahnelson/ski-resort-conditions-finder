@@ -46,3 +46,7 @@ jobs:
             git commit -m "Update ski resort weather forecasts"
             git push origin main
           fi
+      - name: Deploy updated forecasts to Render
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: curl --fail --silent --show-error "$RENDER_DEPLOY_HOOK"
