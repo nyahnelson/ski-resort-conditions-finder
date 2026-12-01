@@ -25,6 +25,8 @@ This application collects weather forecasts from the National Weather Service (N
 - Continuous integration using GitHub Actions
 - Continuous delivery using Render
 - Production health checks and Prometheus metrics
+- Automated weather collection every six hours
+- Automatic deployment of updated weather forecasts
 
 ## Technology Stack
 
@@ -47,7 +49,8 @@ This application collects weather forecasts from the National Weather Service (N
 ```text
 ski-resort-conditions-finder/
 ├── .github/workflows/
-│   └── tests.yml
+│   ├── tests.yml
+│   └── collect-weather.yml
 ├── src/
 │   ├── __init__.py
 │   ├── app.py
@@ -193,6 +196,25 @@ The application is deployed using Gunicorn:
 gunicorn src.app:app --bind 0.0.0.0:$PORT
 ```
 
+## Automated Weather Collection
+
+A scheduled GitHub Actions workflow collects updated weather
+forecasts every six hours.
+
+The workflow:
+1. Retrieves weather forecasts from the NWS API.
+2. Stores forecasts in the SQLite database.
+3. Runs automated tests.
+4. Commits the updated database to GitHub.
+5. Triggers a Render deployment using a secure deploy hook.
+
+Weather collection can also be triggered manually through
+the GitHub Actions interface.
+
+The scheduled workflow uses the direct collector, while
+RabbitMQ event collaboration is supported locally through
+the publisher and consumer.
+
 ## Production Monitoring
 
 Monitoring includes:
@@ -206,33 +228,3 @@ For local metrics testing with Flask debug mode:
 ```bash
 DEBUG_METRICS=1 flask --app src.app run --debug
 ```
-
-## Development Roadmap
-
-**Level C**
-- [x] Web application
-- [x] Data collection
-- [x] Data analysis
-- [x] Unit testing
-- [x] Data persistence
-- [x] REST collaboration
-- [x] Production environment
-
-**Level B**
-- [x] Integration testing
-- [x] Mock objects and spies
-- [x] Continuous integration
-- [x] Production monitoring
-
-**Level A**
-- [x] Event collaboration
-- [ ] Final verification of continuous delivery
-
-## Future Improvements
-
-- Automated scheduled weather collection
-- Resort comparisons and rankings
-- Historical weather visualization
-- Forecast deduplication
-- Persistent cloud database
-- Cloud-hosted RabbitMQ and consumer
