@@ -1,4 +1,11 @@
+# Local databases
+instance/*.db
+
+# Python
 venv/
 __pycache__/
-.env
+*.pyc
 .pytest_cache/
+
+# Environment variables
+.env

@@ -14,6 +14,7 @@ Jinja2==3.1.6
 Mako==1.4.3
 MarkupSafe==3.0.4
 packaging==26.3
+pika==1.5.0
 pluggy==1.7.0
 prometheus_client==0.26.0
 prometheus_flask_exporter==0.23.2
